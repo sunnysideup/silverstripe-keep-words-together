@@ -14,7 +14,7 @@ class DBStringExtension extends Extension
 
     public function KeepWordsTogether(?string $words = '')
     {
-        $text = $this->owner->getValue();
+        $text = $this->getOwner()->getValue();
         $replacers = WordsToKeepTogether::get();
         if ($words) {
             $text = $this->replaceKeepWordsTogether($text, $words);
