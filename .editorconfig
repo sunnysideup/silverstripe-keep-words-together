@@ -19,3 +19,7 @@ trim_trailing_whitespace = false
 [vendor/**]
 trim_trailing_whitespace = false
 insert_final_newline = false
+
+[*.{yml,js,json,css,scss}]
+indent_size = 2
+indent_style = space
