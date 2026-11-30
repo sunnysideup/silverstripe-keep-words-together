@@ -8,9 +8,9 @@ use SilverStripe\ORM\FieldType\DBHTMLText;
 
 class DBStringExtension extends Extension
 {
-    private const SPAN_START = '<span class="keep-together">';
+    private const string SPAN_START = '<span class="keep-together">';
 
-    private const SPAN_END = '</span>';
+    private const string SPAN_END = '</span>';
 
     public function KeepWordsTogether(?string $words = '')
     {
