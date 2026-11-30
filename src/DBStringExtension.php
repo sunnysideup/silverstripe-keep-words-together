@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\KeepWordsTogether;
 
+use SilverStripe\Core\Convert;
 use SilverStripe\Core\Extension;
 use SilverStripe\ORM\FieldType\DBField;
 use SilverStripe\ORM\FieldType\DBHTMLText;
@@ -14,7 +15,11 @@ class DBStringExtension extends Extension
 
     public function KeepWordsTogether(?string $words = '')
     {
-        $text = $this->getOwner()->getValue();
+        $owner = $this->getOwner();
+        $text = (string) $owner->getValue();
+        if (! ($owner instanceof DBHTMLText)) {
+            $text = Convert::raw2xml($text);
+        }
         $replacers = WordsToKeepTogether::get();
         if ($words) {
             $text = $this->replaceKeepWordsTogether($text, $words);
