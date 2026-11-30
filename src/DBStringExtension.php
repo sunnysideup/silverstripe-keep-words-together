@@ -2,19 +2,24 @@
 
 namespace Sunnysideup\KeepWordsTogether;
 
+use SilverStripe\Core\Convert;
 use SilverStripe\Core\Extension;
 use SilverStripe\ORM\FieldType\DBField;
 use SilverStripe\ORM\FieldType\DBHTMLText;
 
 class DBStringExtension extends Extension
 {
-    private const SPAN_START = '<span class="keep-together">';
+    private const string SPAN_START = '<span class="keep-together">';
 
-    private const SPAN_END = '</span>';
+    private const string SPAN_END = '</span>';
 
     public function KeepWordsTogether(?string $words = '')
     {
-        $text = $this->getOwner()->getValue();
+        $owner = $this->getOwner();
+        $text = (string) $owner->getValue();
+        if (! ($owner instanceof DBHTMLText)) {
+            $text = Convert::raw2xml($text);
+        }
         $replacers = WordsToKeepTogether::get();
         if ($words) {
             $text = $this->replaceKeepWordsTogether($text, $words);
