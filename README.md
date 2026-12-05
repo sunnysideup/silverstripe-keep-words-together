@@ -8,13 +8,15 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/keep-words-together/d/monthly)](https://packagist.org/packages/sunnysideup/keep-words-together)
 
 
-## Documentation
+## TL;DR
 
+1. In your CMS, set the words that need to be kept together.
 
+2. In your templates - make sure it happens
 
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/keep-words-together/classes.xhtml)
+```ss
+$Content.KeepWordsTogether Or $AnotherContent.KeepWordsTogether
+```
 
 
 ## Requirements
